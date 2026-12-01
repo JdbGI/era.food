@@ -33,6 +33,10 @@ The check also catches missing local links, invalid structured data, duplicate I
 
 Make ordinary visual overrides in `css/site.css`; avoid editing the generated Webflow styles unless a new export requires it. When the menu changes, update both the visible prices in `menu.html` and its Menu JSON-LD. Keep `robots.txt`, `sitemap.xml`, canonical URLs and social preview details aligned with any page changes.
 
+## Temporary notices and one-off hours
+
+Every indexable page has a `.site-notice` banner just after the skip link. It starts `hidden` and its inline script shows it only until its `data-expires` time (an ISO time with the Gibraltar offset, e.g. `2026-12-04T16:00:00+01:00`), then it hides itself without a redeploy. To post a new notice, change the `site-notice__text` paragraph and `data-expires` on all seven pages. For days with unusual hours, add them to `specialHours` in `js/site.js` (or `null` for a closed day) so the order-now pill matches, and bump the `js/site.js?v=` cache-buster on every page.
+
 ## SEO conventions
 
 - Every indexable page has one `<title>` of 70 characters or fewer and one meta description of 50–175 characters; `scripts/verify-site.mjs` enforces both, plus a matching canonical and `og:url`, and fails if an indexable page is missing from `sitemap.xml` or a `noindex` page appears in it.

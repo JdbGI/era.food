@@ -118,9 +118,15 @@
     Sun: dailyHours,
   };
 
-  // Whole days the shop is shut (Gibraltar dates, YYYY-MM-DD): the order
-  // pill shows the closed state all day instead of the menu that would run.
-  const closedDates = new Set(["2026-11-24"]);
+  // One-off hours for particular days (Gibraltar dates, YYYY-MM-DD) that
+  // replace the usual hours above; null means shut all day. Old dates can
+  // be deleted once they have passed.
+  const earlyClose = { opens: 9 * 60 + 30, closes: 16 * 60 };
+  const specialHours = {
+    "2026-12-02": earlyClose,
+    "2026-12-03": earlyClose,
+    "2026-12-04": earlyClose,
+  };
 
   const formatMinutes = (total) => {
     const hour = String(Math.floor(total / 60)).padStart(2, "0");
@@ -135,11 +141,12 @@
         .filter(({ type }) => type !== "literal")
         .map(({ type, value }) => [type, value]),
     );
-    if (closedDates.has(`${parts.year}-${parts.month}-${parts.day}`)) {
+    const today = `${parts.year}-${parts.month}-${parts.day}`;
+    const hours = today in specialHours ? specialHours[today] : openingHours[parts.weekday] || dailyHours;
+    if (!hours) {
       return { key: "closed", message: "Online ordering is closed for today" };
     }
     const minutes = Number(parts.hour) * 60 + Number(parts.minute);
-    const hours = openingHours[parts.weekday] || dailyHours;
 
     if (minutes < hours.opens) {
       return { key: "opening-soon", message: `Online ordering opens at ${formatMinutes(hours.opens)}` };
