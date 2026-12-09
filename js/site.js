@@ -299,4 +299,115 @@
     showSlide(0, false);
     startRotation();
   }
+
+  // Photo lightbox. Each link in a [data-gallery] list points at a full-size
+  // photo, so without JavaScript the link simply opens the image.
+  const galleryLinks = Array.from(document.querySelectorAll("[data-gallery] a[data-photo]"));
+
+  if (galleryLinks.length && typeof HTMLDialogElement === "function") {
+    const lightbox = document.createElement("dialog");
+    lightbox.className = "lightbox";
+    lightbox.setAttribute("aria-label", "Photos of era.");
+    lightbox.innerHTML = `
+      <div class="lightbox__stage"></div>
+      <p class="lightbox__caption" aria-live="polite"><span data-lightbox-caption></span><span class="lightbox__count" data-lightbox-count></span></p>
+      <button class="review-arrow lightbox__prev" type="button" aria-label="Previous photo"><span aria-hidden="true">←</span></button>
+      <button class="review-arrow lightbox__next" type="button" aria-label="Next photo"><span aria-hidden="true">→</span></button>
+      <button class="lightbox__close" type="button" autofocus>close</button>`;
+    document.body.appendChild(lightbox);
+
+    const stage = lightbox.querySelector(".lightbox__stage");
+    const caption = lightbox.querySelector("[data-lightbox-caption]");
+    const count = lightbox.querySelector("[data-lightbox-count]");
+    let currentPhoto = 0;
+    let touchStart = null;
+
+    const sourceSet = (base, widths, extension) =>
+      widths.map((width) => `${base}-${width}.${extension} ${width}w`).join(", ");
+
+    const showPhoto = (index) => {
+      currentPhoto = (index + galleryLinks.length) % galleryLinks.length;
+      const link = galleryLinks[currentPhoto];
+      const base = link.getAttribute("href").replace(/-\d+\.webp$/, "");
+      const widths = (link.dataset.widths || "").split(",").filter(Boolean);
+      const picture = document.createElement("picture");
+      const image = document.createElement("img");
+
+      if (widths.length) {
+        const avif = document.createElement("source");
+        avif.type = "image/avif";
+        avif.sizes = "100vw";
+        avif.srcset = sourceSet(base, widths, "avif");
+        picture.append(avif);
+        image.sizes = "100vw";
+        image.srcset = sourceSet(base, widths, "webp");
+      }
+
+      if (link.dataset.width && link.dataset.height) {
+        image.width = Number(link.dataset.width);
+        image.height = Number(link.dataset.height);
+      }
+
+      image.alt = link.querySelector("img")?.alt || "";
+      image.decoding = "async";
+      image.src = link.getAttribute("href");
+      picture.append(image);
+      stage.replaceChildren(picture);
+      caption.textContent = link.dataset.caption || "";
+      count.textContent = `${currentPhoto + 1} / ${galleryLinks.length}`;
+    };
+
+    galleryLinks.forEach((link, index) => {
+      link.addEventListener("click", (event) => {
+        // Leave new-tab and download clicks alone.
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        showPhoto(index);
+        if (!lightbox.open) lightbox.showModal();
+        document.documentElement.classList.add("lightbox-open");
+      });
+    });
+
+    lightbox.querySelector(".lightbox__prev").addEventListener("click", () => showPhoto(currentPhoto - 1));
+    lightbox.querySelector(".lightbox__next").addEventListener("click", () => showPhoto(currentPhoto + 1));
+    lightbox.querySelector(".lightbox__close").addEventListener("click", () => lightbox.close());
+
+    // A click on the backdrop around the photo closes it.
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox || event.target === stage) lightbox.close();
+    });
+
+    lightbox.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        showPhoto(currentPhoto - 1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        showPhoto(currentPhoto + 1);
+      }
+    });
+
+    stage.addEventListener("touchstart", (event) => {
+      const touch = event.changedTouches[0];
+      touchStart = { x: touch.clientX, y: touch.clientY };
+    }, { passive: true });
+
+    stage.addEventListener("touchend", (event) => {
+      if (!touchStart) return;
+      const touch = event.changedTouches[0];
+      const moveX = touch.clientX - touchStart.x;
+      const moveY = touch.clientY - touchStart.y;
+      touchStart = null;
+      if (Math.abs(moveX) > 48 && Math.abs(moveX) > Math.abs(moveY) * 1.5) {
+        showPhoto(currentPhoto + (moveX < 0 ? 1 : -1));
+      }
+    }, { passive: true });
+
+    lightbox.addEventListener("close", () => {
+      document.documentElement.classList.remove("lightbox-open");
+      stage.replaceChildren();
+      // Hand focus back to the thumbnail of the photo that was showing.
+      galleryLinks[currentPhoto].focus();
+    });
+  }
 })();

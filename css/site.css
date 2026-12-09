@@ -13,13 +13,22 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-.section,
-.section.home-hero {
+.section {
   background-image: linear-gradient(#3a1b0acc, #3a1b0acc), url("../images/wide-plate.webp");
 }
 
+/* The homepage hero carries a real <picture> of the restaurant instead. */
+.section.home-hero {
+  background-image: none;
+}
+
 .section.about {
-  background-image: linear-gradient(#ffecd4f2, #ffecd4f2), url("../images/bg.webp");
+  background-image: linear-gradient(#ffecd4e0, #ffecd4e0), url("../images/space/era-dining-room-1200.webp");
+  background-image: linear-gradient(#ffecd4e0, #ffecd4e0),
+    image-set(
+      url("../images/space/era-dining-room-1200.avif") type("image/avif"),
+      url("../images/space/era-dining-room-1200.webp") type("image/webp")
+    );
 }
 
 .section.menu,
@@ -1374,6 +1383,10 @@ html.menu-open body {
   align-items: center;
 }
 
+.corp-split--top {
+  align-items: start;
+}
+
 .corp-figure {
   margin: 0;
 }
@@ -1773,5 +1786,676 @@ html.has-site-notice .navbar {
 @media screen and (max-width: 479px) {
   html.has-site-notice .the-menu-tit-svg {
     margin-top: var(--site-notice-height, 0px);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Photography of the restaurant (2026-12)                              */
+/* ------------------------------------------------------------------ */
+
+/* Every photo lives in images/space/ as AVIF with a WebP fallback, made by
+   scripts/optimize-photos.py. The arch-topped frames echo the lit brick
+   arches in the dining room and the arch behind the sign outside. */
+
+:root {
+  --era-glow: #ffb766;
+  --photo-radius: clamp(1.25rem, 2vw, 2rem);
+  --arch-radius: 999px 999px var(--photo-radius) var(--photo-radius);
+}
+
+.hero-photo,
+.photo-frame,
+.photo-arch,
+.find-us-photo,
+.about-photo,
+.band-photo,
+.about-cards picture,
+.gallery-item picture,
+.photo-card picture,
+.menu-photo picture {
+  display: block;
+}
+
+.photo-frame img,
+.photo-arch img,
+.gallery-item img,
+.photo-card img,
+.menu-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Homepage hero ------------------------------------------------------- */
+
+.section.home-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--era-bark);
+}
+
+.hero-photo {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+}
+
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 58%;
+}
+
+/* Darkest behind the headline and under the header, so the room still
+   glows at the edges. */
+.section.home-hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 62% 58% at 50% 54%, rgb(30 12 4 / 68%) 0%, rgb(30 12 4 / 0%) 100%),
+    linear-gradient(180deg, rgb(58 27 10 / 58%) 0%, rgb(58 27 10 / 34%) 32%, rgb(58 27 10 / 40%) 66%, rgb(58 27 10 / 72%) 100%);
+  content: "";
+  pointer-events: none;
+}
+
+.home-hero .heading,
+.home-hero .hero-text-block,
+.home-hero .hero-club-note {
+  text-shadow: 0 0.06em 1.4em rgb(20 8 2 / 55%);
+}
+
+.home-hero .hero-club-note {
+  opacity: 0.92;
+}
+
+/* Photo-led feature (homepage H2O bar) --------------------------------- */
+
+.space-feature {
+  overflow: hidden;
+  overflow: clip;
+  color: var(--era-cream);
+  background: var(--era-bark);
+}
+
+.space-feature__media {
+  position: relative;
+  padding: 0 13% 15% 0;
+}
+
+.photo-frame img {
+  border-radius: var(--photo-radius);
+  box-shadow: 0 2rem 5rem rgb(12 5 2 / 38%);
+}
+
+.photo-arch {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 37%;
+}
+
+/* A lit line around the arch, like the LED strip around the real ones. */
+.photo-arch img,
+.find-us-image.visit.storefront {
+  box-shadow:
+    0 0 0 0.4rem var(--era-bark),
+    0 0 0 calc(0.4rem + 2px) var(--era-glow),
+    0 0 2.75rem 0.35rem rgb(255 170 80 / 38%);
+}
+
+.photo-arch img {
+  aspect-ratio: 3 / 4;
+  border-radius: var(--arch-radius);
+}
+
+.space-feature .corp-btn {
+  border-color: var(--era-cream);
+}
+
+/* "made by humans" strip ----------------------------------------------- */
+
+.about-cards picture {
+  flex: 0 0 auto;
+}
+
+.about-cards .image.ratio43 {
+  display: block;
+  height: auto;
+  border-radius: 999px 999px 1.25vw 1.25vw;
+}
+
+.about-cards .secondary-title.light.absolute {
+  text-shadow: 0 0.04em 0.9em rgb(20 8 2 / 60%);
+  pointer-events: none;
+}
+
+/* "made in gibraltar" + Visit hero: the real storefront ----------------- */
+
+.find-us-photo {
+  flex: 0 0 auto;
+}
+
+.find-us-image.storefront {
+  display: block;
+  width: 46vw;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-position: 50% 50%;
+  box-shadow: 0 2rem 5rem rgb(12 5 2 / 32%);
+}
+
+.find-us-image.visit.storefront {
+  width: 40vw;
+  border-radius: var(--photo-radius);
+}
+
+/* About page ------------------------------------------------------------ */
+
+.about-photo .image-13 {
+  display: block;
+  object-fit: cover;
+  border-radius: var(--photo-radius);
+}
+
+.space-gallery {
+  color: var(--era-cream);
+  background: var(--era-bark);
+}
+
+.space-gallery__intro {
+  max-width: 40rem;
+  margin: clamp(1.25rem, 2.2vw, 1.75rem) 0 0;
+}
+
+.space-gallery__intro a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.2em;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-auto-flow: dense;
+  grid-auto-rows: clamp(7rem, 16.6vw, 16.7rem);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.6rem, 1vw, 1rem);
+  margin: clamp(2.5rem, 4.5vw, 4rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  background: rgb(255 236 212 / 8%);
+  border-radius: var(--photo-radius);
+}
+
+.gallery-item--big {
+  grid-row: span 2;
+  grid-column: span 2;
+}
+
+.gallery-item--wide {
+  grid-column: span 2;
+}
+
+.gallery-item--tall {
+  grid-row: span 2;
+}
+
+.gallery-item a {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: zoom-in;
+}
+
+.gallery-item a:focus-visible {
+  outline-offset: -6px;
+}
+
+.gallery-item picture,
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+}
+
+.gallery-item img {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-item a:hover img,
+.gallery-item a:focus-visible img {
+  transform: scale(1.045);
+}
+
+/* Photo lightbox (built by js/site.js from [data-gallery] links) ---------- */
+
+html.lightbox-open,
+html.lightbox-open body {
+  overflow: hidden;
+}
+
+.lightbox {
+  box-sizing: border-box;
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: var(--era-cream);
+  background: rgb(26 11 4 / 97%);
+  border: 0;
+}
+
+.lightbox::backdrop {
+  background: rgb(26 11 4 / 97%);
+}
+
+.lightbox__stage {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 4.75rem clamp(1rem, 7vw, 7rem) 5.25rem;
+}
+
+.lightbox__stage picture {
+  display: contents;
+}
+
+.lightbox__stage img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: clamp(0.5rem, 1vw, 1rem);
+  box-shadow: 0 2rem 6rem rgb(0 0 0 / 45%);
+}
+
+.lightbox__caption {
+  position: absolute;
+  right: 5rem;
+  bottom: 1.4rem;
+  left: 5rem;
+  margin: 0;
+  font-family: "Satoshi Variable", Satoshi, Arial, sans-serif;
+  font-size: clamp(0.85rem, 1vw, 1rem);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.lightbox__count {
+  margin-left: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+  white-space: nowrap;
+}
+
+.lightbox .review-arrow {
+  position: absolute;
+  top: 50%;
+  margin-top: -1.75rem;
+  background: rgb(26 11 4 / 55%);
+}
+
+.lightbox .review-arrow:hover,
+.lightbox .review-arrow:focus-visible {
+  color: var(--era-bark);
+  background: var(--era-cream);
+}
+
+.lightbox__prev {
+  left: clamp(0.6rem, 1.6vw, 1.75rem);
+}
+
+.lightbox__next {
+  right: clamp(0.6rem, 1.6vw, 1.75rem);
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 1.1rem;
+  right: clamp(0.75rem, 1.6vw, 1.75rem);
+  padding: 0.7rem 1.2rem;
+  color: var(--era-cream);
+  background: transparent;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: "Satoshi Variable", Satoshi, Arial, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.lightbox__close:hover,
+.lightbox__close:focus-visible {
+  color: var(--era-bark);
+  background: var(--era-cream);
+}
+
+/* Visit page -------------------------------------------------------------- */
+
+.visit-steps {
+  color: var(--era-bark);
+  background: var(--era-cream);
+}
+
+.photo-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3.5vw, 4rem);
+  margin: clamp(2.75rem, 5vw, 4.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photo-card img {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--arch-radius);
+}
+
+/* On cream the arch gets a dark outline, like the frame around the sign. */
+.photo-card picture {
+  padding: 0.55rem;
+  border: 2px solid var(--era-bark);
+  border-radius: var(--arch-radius);
+}
+
+.photo-card .corp-card-num {
+  margin: clamp(1.25rem, 2vw, 1.75rem) 0 0.6rem;
+}
+
+.photo-card h3 {
+  margin: 0 0 0.8rem;
+  font-family: Tanker, Impact, sans-serif;
+  font-size: clamp(1.9rem, 3vw, 3rem);
+  font-weight: 400;
+  line-height: 0.95;
+  text-transform: lowercase;
+}
+
+.photo-card p {
+  margin: 0;
+}
+
+.photo-card .corp-copy a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.2em;
+}
+
+/* Bands with a photo behind the copy (page-closing calls to action) -------- */
+
+.photo-band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.band-photo {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+}
+
+.band-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-band::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(140 60 47 / 90%), rgb(122 50 38 / 84%));
+  content: "";
+  pointer-events: none;
+}
+
+.photo-band--bark::after {
+  background:
+    radial-gradient(ellipse 70% 75% at 50% 50%, rgb(30 12 4 / 62%) 0%, rgb(30 12 4 / 0%) 100%),
+    linear-gradient(180deg, rgb(58 27 10 / 74%), rgb(58 27 10 / 60%));
+}
+
+.photo-band .corp-title,
+.photo-band .corp-copy {
+  text-shadow: 0 0.05em 1.2em rgb(40 14 6 / 45%);
+}
+
+.visit-outro {
+  color: var(--era-cream);
+  background: var(--era-bark);
+  text-align: center;
+}
+
+.visit-outro .corp-shell {
+  padding: clamp(2rem, 5vw, 5rem) 0;
+}
+
+.visit-outro .corp-title {
+  font-size: clamp(3.5rem, 9vw, 9rem);
+}
+
+.visit-outro .corp-copy {
+  max-width: 36rem;
+  margin: clamp(1.25rem, 2.5vw, 2rem) auto clamp(2rem, 3.5vw, 3rem);
+}
+
+.visit-outro .corp-teaser-actions {
+  justify-content: center;
+}
+
+/* Menu page: the H2O bar above the drinks list ------------------------------ */
+
+.menu-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  color: var(--era-cream);
+  background: var(--era-dust);
+  border-radius: 2vw;
+}
+
+.menu-photo picture {
+  align-self: stretch;
+}
+
+.menu-photo img {
+  height: 100%;
+  aspect-ratio: 3 / 2;
+}
+
+.menu-photo figcaption {
+  padding: 3vw 4vw;
+  font-family: "Satoshi Variable", Satoshi, Arial, sans-serif;
+  font-size: clamp(0.95rem, 1.35vw, 1.25rem);
+  line-height: 1.5;
+}
+
+.menu-photo figcaption strong {
+  display: block;
+  margin-bottom: 1.2vw;
+  font-family: Tanker, Impact, sans-serif;
+  font-size: clamp(2.5rem, 6vw, 6.5rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.88;
+}
+
+/* Motion: a slow settle on the hero and gentle scroll-linked movement, only
+   where the browser supports it and the visitor hasn't asked for less. */
+
+/* The scroll-linked animations follow the page scroll, so the sections around
+   them clip without becoming scroll containers of their own. */
+.about-section {
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo img {
+    animation: hero-settle 2.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .about-cards picture {
+      animation: strip-drift linear both;
+      animation-timeline: view();
+    }
+
+    .photo-rise {
+      animation: photo-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    transform: scale(1.07);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes strip-drift {
+  from {
+    transform: translateX(4vw);
+  }
+
+  to {
+    transform: translateX(-4vw);
+  }
+}
+
+@keyframes photo-rise {
+  from {
+    opacity: 0.25;
+    transform: translateY(3rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-photo img {
+    object-position: 50% 50%;
+  }
+
+  .space-feature__media {
+    padding: 0 9% 13% 0;
+  }
+
+  .photo-arch {
+    width: 34%;
+  }
+
+  .photo-arch img,
+  .find-us-image.visit.storefront {
+    box-shadow:
+      0 0 0 0.3rem var(--era-bark),
+      0 0 0 calc(0.3rem + 2px) var(--era-glow),
+      0 0 1.75rem 0.2rem rgb(255 170 80 / 38%);
+  }
+
+  .find-us-image.visit.storefront {
+    width: min(100%, 27rem);
+  }
+
+  .gallery-grid {
+    grid-auto-rows: 34vw;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lightbox__stage {
+    padding: 4.5rem 0.75rem 6.5rem;
+  }
+
+  .lightbox__caption {
+    right: 1rem;
+    bottom: 4.6rem;
+    left: 1rem;
+  }
+
+  .lightbox .review-arrow {
+    top: auto;
+    bottom: 0.9rem;
+    margin-top: 0;
+  }
+
+  .lightbox__prev {
+    left: calc(50% - 3.6rem);
+  }
+
+  .lightbox__next {
+    right: calc(50% - 3.6rem);
+  }
+
+  .photo-cards {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .photo-card picture {
+    max-width: 21rem;
+    margin: 0 auto;
+  }
+
+  .visit-outro .corp-teaser-actions {
+    align-items: center;
+  }
+
+  .menu-photo {
+    grid-template-columns: 1fr;
+    border-radius: 4vw;
+  }
+
+  .menu-photo figcaption {
+    padding: 6vw 6vw 7vw;
+  }
+
+  .menu-photo figcaption strong {
+    margin-bottom: 3vw;
+  }
+}
+
+@media (max-width: 479px) {
+  .find-us-photo,
+  .find-us-image.storefront {
+    width: 100%;
   }
 }

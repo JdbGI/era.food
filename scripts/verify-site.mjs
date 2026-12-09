@@ -64,17 +64,34 @@ for (const page of pages) {
     }
   }
 
-  for (const match of content.matchAll(/\b(?:href|src)="([^"]+)"/gi)) {
-    const reference = match[1];
-    if (/^(?:#|[a-z]+:|\/\/)/i.test(reference)) continue;
+  const checkLocalTarget = async (reference) => {
+    if (/^(?:#|[a-z]+:|\/\/)/i.test(reference)) return;
     const clean = reference.split(/[?#]/, 1)[0];
-    if (!clean) continue;
+    if (!clean) return;
     let target = clean.startsWith("/") ? resolve(root, `.${clean}`) : resolve(dirname(pagePath), clean);
     if (clean.endsWith("/")) target = resolve(target, "index.html");
     try {
       await access(target);
     } catch {
       failures.push(`${page}: missing local target ${reference}`);
+    }
+  };
+
+  for (const match of content.matchAll(/\b(?:href|src)="([^"]+)"/gi)) await checkLocalTarget(match[1]);
+
+  // Responsive images: every candidate in a srcset or preload imagesrcset must exist.
+  for (const match of content.matchAll(/\b(?:srcset|imagesrcset)="([^"]+)"/gi)) {
+    for (const candidate of match[1].split(",")) {
+      const reference = candidate.trim().split(/\s+/)[0];
+      if (reference) await checkLocalTarget(reference);
+    }
+  }
+
+  // Lightbox links build their own srcset from data-photo and data-widths (js/site.js).
+  for (const match of content.matchAll(/<a\b[^>]*\bdata-photo="([^"]+)"[^>]*>/gi)) {
+    const widths = match[0].match(/\bdata-widths="([^"]+)"/i)?.[1].split(",") ?? [];
+    for (const width of widths) {
+      for (const extension of ["avif", "webp"]) await checkLocalTarget(`images/space/${match[1]}-${width}.${extension}`);
     }
   }
 
