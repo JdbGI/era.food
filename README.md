@@ -48,7 +48,7 @@ It needs Pillow with AVIF support (`pip install "pillow>=11.3"`), writes every s
 
 The gallery on `about.html` (`#the-space`) is a `<ul data-gallery>` of links to the 1600px WebP. `js/site.js` turns those links into a lightbox and builds the full-size `srcset` from each link's `data-photo` and `data-widths`, so both must match the files in `images/space/`; `data-caption` is the line shown under the photo. Without JavaScript the link simply opens the image. `scripts/verify-site.mjs` checks that every `srcset`, `imagesrcset` and gallery file exists.
 
-Photo styling is in the "Photography of the restaurant" block at the end of `css/site.css`: `.photo-frame` and `.photo-arch` (the arch-topped frames that echo the lit brick arches), `.photo-card`, `.gallery-grid`, and `.photo-band` with a `.band-photo` for a photo behind a closing call to action.
+Photo styling is in the "Photography of the restaurant" block at the end of `css/site.css`: `.space-feature` with a `.photo-frame` and an arch-topped `.photo-arch` inset (echoing the lit brick arches), `.gallery-grid`, and `.photo-band` with a `.band-photo` for a photo behind a closing call to action.
 
 ## Temporary notices and one-off hours
 

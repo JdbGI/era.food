@@ -1811,7 +1811,6 @@ html.has-site-notice .navbar {
 .band-photo,
 .about-cards picture,
 .gallery-item picture,
-.photo-card picture,
 .menu-photo picture {
   display: block;
 }
@@ -1819,7 +1818,6 @@ html.has-site-notice .navbar {
 .photo-frame img,
 .photo-arch img,
 .gallery-item img,
-.photo-card img,
 .menu-photo img {
   display: block;
   width: 100%;
@@ -1873,13 +1871,18 @@ html.has-site-notice .navbar {
   opacity: 0.92;
 }
 
-/* Photo-led feature (homepage H2O bar) --------------------------------- */
+/* Photo-led feature (homepage H2O bar, visit welcome) --------------------------------- */
 
 .space-feature {
   overflow: hidden;
   overflow: clip;
   color: var(--era-cream);
   background: var(--era-bark);
+}
+
+.space-feature--dust {
+  --photo-ring: var(--era-dust);
+  background: var(--era-dust);
 }
 
 .space-feature__media {
@@ -1899,11 +1902,12 @@ html.has-site-notice .navbar {
   width: 37%;
 }
 
-/* A lit line around the arch, like the LED strip around the real ones. */
+/* A lit line around the arch, like the LED strip around the real ones. The
+   gap between photo and line takes the colour of the section behind it. */
 .photo-arch img,
 .find-us-image.visit.storefront {
   box-shadow:
-    0 0 0 0.4rem var(--era-bark),
+    0 0 0 0.4rem var(--photo-ring, var(--era-bark)),
     0 0 0 calc(0.4rem + 2px) var(--era-glow),
     0 0 2.75rem 0.35rem rgb(255 170 80 / 38%);
 }
@@ -2154,59 +2158,6 @@ html.lightbox-open body {
   background: var(--era-cream);
 }
 
-/* Visit page -------------------------------------------------------------- */
-
-.visit-steps {
-  color: var(--era-bark);
-  background: var(--era-cream);
-}
-
-.photo-cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.5rem, 3.5vw, 4rem);
-  margin: clamp(2.75rem, 5vw, 4.5rem) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.photo-card img {
-  aspect-ratio: 4 / 5;
-  border-radius: var(--arch-radius);
-}
-
-/* On cream the arch gets a dark outline, like the frame around the sign. */
-.photo-card picture {
-  padding: 0.55rem;
-  border: 2px solid var(--era-bark);
-  border-radius: var(--arch-radius);
-}
-
-.photo-card .corp-card-num {
-  margin: clamp(1.25rem, 2vw, 1.75rem) 0 0.6rem;
-}
-
-.photo-card h3 {
-  margin: 0 0 0.8rem;
-  font-family: Tanker, Impact, sans-serif;
-  font-size: clamp(1.9rem, 3vw, 3rem);
-  font-weight: 400;
-  line-height: 0.95;
-  text-transform: lowercase;
-}
-
-.photo-card p {
-  margin: 0;
-}
-
-.photo-card .corp-copy a {
-  color: inherit;
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-thickness: 0.1em;
-  text-underline-offset: 0.2em;
-}
-
 /* Bands with a photo behind the copy (page-closing calls to action) -------- */
 
 .photo-band {
@@ -2387,7 +2338,7 @@ html.lightbox-open body {
   .photo-arch img,
   .find-us-image.visit.storefront {
     box-shadow:
-      0 0 0 0.3rem var(--era-bark),
+      0 0 0 0.3rem var(--photo-ring, var(--era-bark)),
       0 0 0 calc(0.3rem + 2px) var(--era-glow),
       0 0 1.75rem 0.2rem rgb(255 170 80 / 38%);
   }
@@ -2423,16 +2374,6 @@ html.lightbox-open body {
 
   .lightbox__next {
     right: calc(50% - 3.6rem);
-  }
-
-  .photo-cards {
-    grid-template-columns: 1fr;
-    gap: 3rem;
-  }
-
-  .photo-card picture {
-    max-width: 21rem;
-    margin: 0 auto;
   }
 
   .visit-outro .corp-teaser-actions {
