@@ -5,13 +5,14 @@ import { dirname, resolve } from "node:path";
 const root = resolve(import.meta.dirname, "..");
 const protectedRoutes = {
   "menuqr/index.html": "fcf9a489f3391c97d7e01b03cefde7e0315fde94f4e04094ae3ad59861e254c9",
-  "t1/index.html": "82e565b9344dbf148abd89d4cd706200d11151c7f8b076bd301b507d00224346",
-  "t2/index.html": "dad6641d85ecd7574a92d5eaaab761447d51f0a8570c3c120ca9b6d4de63fe4c",
-  "t3/index.html": "b8d70e49e4bd80aa059a63c8d748750d51db93d957ab7bdf686b5b607efb10ad",
-  "t4/index.html": "9daf1aa8f840e2d0a194cc7b217e2b367be5b0e02ee9969dc5cc3bc88e265bc9",
-  "t5/index.html": "e1a591cb5cf91ef40e78b48a363728e9119a5b9731e51ea2c3917d55093275cd",
-  "t6/index.html": "337cfa27623569c9b40778add0698f0190579412203ec91ba49f1a7fb5f5a31a",
-  "t7/index.html": "d84ce171999bee3b305d18987b22c6af94e53219555ac6b941e1affd2787d2d0",
+  "t1/index.html": "1ab0b9c751e0e0194bbec426dc11481af18e714bfd68946093227cf6ced7a835",
+  "t2/index.html": "c632989c762856a863b54068478c801fbc6e1cc42b12f0e2c9dfecaf15847ed2",
+  "t3/index.html": "b55d6f088df38383cb1dbca60a2697b6621fbdcc0aa93011fa0793c04aa4aac0",
+  "t4/index.html": "d4b9f412a01f3efa374f7575a5ebe72dc5fe83a434f7a6787edea212b972100d",
+  "t5/index.html": "35cec893a0d603e02d73e66ad8310304e2f243de47ae2378d3140a3d181bb82f",
+  "t6/index.html": "2eef3e80196a75f07bb5c32eba1b5099fad4b531d3917a54f3aeb4ace56ee752",
+  "t7/index.html": "6557418db68ef1b65f7ecbdf8e716fa914abc4fe51b2b87cc4054f547e7fb50c",
+  "outqr/index.html": "af5e1c80c35268cc8f607f399e5f245b1919ee1cecd3def426b6024539b75b35",
 };
 
 const controlPages = [
