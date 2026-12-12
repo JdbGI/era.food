@@ -12,7 +12,7 @@ const protectedRoutes = {
   "t5/index.html": "35cec893a0d603e02d73e66ad8310304e2f243de47ae2378d3140a3d181bb82f",
   "t6/index.html": "2eef3e80196a75f07bb5c32eba1b5099fad4b531d3917a54f3aeb4ace56ee752",
   "t7/index.html": "6557418db68ef1b65f7ecbdf8e716fa914abc4fe51b2b87cc4054f547e7fb50c",
-  "outqr/index.html": "af5e1c80c35268cc8f607f399e5f245b1919ee1cecd3def426b6024539b75b35",
+  "outqr/index.html": "8433d22c72b8b5a6906db56d2d36b3fc4d77482099e3055d9e45bb2099f011d0",
 };
 
 const controlPages = [
