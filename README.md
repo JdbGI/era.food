@@ -21,7 +21,7 @@ This is the static website for era. in Gibraltar. The current design came from t
 
 The folders `menuqr/`, `t1/` through `t7/` and `outqr/` contain the live QR redirects. They must stay byte-for-byte unchanged unless James asks for a new destination. The verification script stores their approved fingerprints and will fail if any protected file changes.
 
-Since 12 December 2026 the table QR codes open the era. app's ordering with the table already set: `t1/`–`t7/` go to `https://app.era.food/t/1`–`/t/7` and `outqr/` (the outside tables) to `https://app.era.food/t/outside`. On an iPhone with the era. app installed the link opens the app; otherwise it opens app.era.food. `menuqr/` still goes to SumUp's menu.
+Since 12 December 2026 the table QR codes open the era. app's ordering with the table already set: `t1/`–`t7/` go to `https://app.era.food/t/1`–`/t/7` and `outqr/` (the outside tables) to `https://app.era.food/t/outside`. On an iPhone with the era. app installed the link opens the app; otherwise it opens app.era.food. Since the same day `menuqr/` goes to the app's menu, `https://app.era.food/order` (before: `https://app.ordering.sumup.com/era/icc/menu`).
 
 To roll the table codes back to SumUp's QR ordering, restore those eight files from commit `507a74e` (t1 `su.onl/p3hnsfs`, t2 `su.onl/z9xa9as`, t3 `su.onl/yz7v2li`, t4 `su.onl/ql40s8p`, t5 `su.onl/bt77r9c`, t6 `su.onl/f7k1rnh`, t7 `su.onl/4vvaebm`, outqr `app.ordering.sumup.com/era/icc/order-type`) and put back their fingerprints in `scripts/verify-site.mjs`.
 
@@ -49,4 +49,4 @@ Every indexable page has a `.site-notice` banner just after the skip link. It st
 - Diet claims live in three places that must stay in step when the menu changes: the visible menu, the Menu JSON-LD `suitableForDiet` marks on `menu.html`, and the vegetarian / vegan / high-protein copy on `healthy-office-lunch.html` and `corporate.html`.
 - Bump the `css/site.css?v=` query string on every page whenever `site.css` changes.
 
-Visible ordering calls-to-action point directly to SumUp's `order-type` page. The protected `menuqr/`, table QR and `outqr/` routes remain separate and must not be changed as part of ordinary site updates.
+Visible ordering calls-to-action (every "order now" button and link, the footer order link and the homepage `OrderAction`) point to the era. app's menu, `https://app.era.food/order`; until 12 December 2026 they went to SumUp's `https://app.ordering.sumup.com/era/icc/order-type`. `js/site.js` finds them by that exact address (`orderUrl`), so change it there too if it ever moves. The protected `menuqr/`, table QR and `outqr/` routes remain separate and must not be changed as part of ordinary site updates.

@@ -4,7 +4,7 @@ import { dirname, resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
 const protectedRoutes = {
-  "menuqr/index.html": "fcf9a489f3391c97d7e01b03cefde7e0315fde94f4e04094ae3ad59861e254c9",
+  "menuqr/index.html": "8433d22c72b8b5a6906db56d2d36b3fc4d77482099e3055d9e45bb2099f011d0",
   "t1/index.html": "1ab0b9c751e0e0194bbec426dc11481af18e714bfd68946093227cf6ced7a835",
   "t2/index.html": "c632989c762856a863b54068478c801fbc6e1cc42b12f0e2c9dfecaf15847ed2",
   "t3/index.html": "b55d6f088df38383cb1dbca60a2697b6621fbdcc0aa93011fa0793c04aa4aac0",

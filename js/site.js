@@ -74,7 +74,7 @@
     if (match) link.setAttribute("aria-label", match[1]);
   });
 
-  const orderUrl = "https://app.ordering.sumup.com/era/icc/order-type";
+  const orderUrl = "https://app.era.food/order";
   const orderLinks = [...document.querySelectorAll("a[href]")].filter((link) => link.href === orderUrl);
   const featuredOrderLinks = orderLinks.filter((link) =>
     link.matches(".nav-link-button:not(.loyalty), .menu-item-mobil.order"),
