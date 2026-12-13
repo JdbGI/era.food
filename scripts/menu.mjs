@@ -42,7 +42,9 @@ export function sectionsFor({ menu, stock }) {
   const availability = stock?.availability;
   if (menu?.schema !== "era.menu.public/1" || menu.currency !== "GBP" ||
       !Number.isSafeInteger(menu.menuVersion) || availability?.schema !== "era.availability/1" ||
-      availability.menuVersion !== menu.menuVersion) throw Error("Missing or mismatched menu and availability");
+      !Number.isSafeInteger(availability.menuVersion) || availability.menuVersion < menu.menuVersion) throw Error("Missing or mismatched menu and availability");
+  // During a price review the app can keep serving an older approved menu.
+  // Its public stock document then contains only overlapping IDs. Missing means off.
   const fresh = stock.stale === false && stock.ageSeconds < 600;
   const groups = new Map(menu.optionGroups.map(g => [g.id, g]));
   const options = new Map(menu.options.map(o => [o.id, o]));
@@ -54,7 +56,7 @@ export function sectionsFor({ menu, stock }) {
       const row = publicRow(option, availability.options, fresh);
       return row ? [row] : [];
     });
-    return { name: link.label || group.name, rows, extra: true };
+    return { name: (link.label || group.name).replace(/\?$/, ""), rows, extra: true };
   }
 
   const sections = [];

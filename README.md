@@ -1,11 +1,11 @@
 # era.food website
 
-This is the static website for era. in Gibraltar. The current design came from the July 2026 Webflow export and has been adapted to match the live opening menu and location details.
+The era. website in Gibraltar uses the July 2026 Webflow export. The menu is rendered on the server. The other pages are static.
 
 ## Main pages
 
 - `index.html` — homepage
-- `menu.html` — opening menu and prices
+- `menu.html` — template for the live menu and prices
 - `about.html` — brand story
 - `visit.html` — address, hours and directions
 - `corporate.html` — office catering and corporate lunch delivery (the landing page for "corporate catering", "office catering" and "office lunch delivery" searches)
@@ -29,13 +29,24 @@ Run this after every site update:
 
 ```sh
 node scripts/verify-site.mjs
+node --test scripts/menu.test.mjs
 ```
 
 The check also catches missing local links, invalid structured data, duplicate IDs, placeholder links, missing page landmarks and heading problems.
 
 ## Updating the template
 
-Make ordinary visual overrides in `css/site.css`; avoid editing the generated Webflow styles unless a new export requires it. When the menu changes, update both the visible prices in `menu.html` and its Menu JSON-LD. Keep `robots.txt`, `sitemap.xml`, canonical URLs and social preview details aligned with any page changes.
+Make ordinary visual overrides in `css/site.css` or menu-specific changes in `css/menu.css`. Avoid editing the generated Webflow styles unless a new export requires it. Keep `robots.txt`, `sitemap.xml`, canonical URLs and social preview details aligned with any page changes.
+
+## How the website menu updates
+
+Since 13 December 2026, publish menu changes through the usual ERA ordering system. Once they reach the public app menu the website picks them up automatically. No price edits, scheduled exports or deployments are needed. A draft or a price change held for approval stays out of the published menu.
+
+- Vercel routes `/menu.html` and `/menu` to `api/menu.mjs`. Keep the three template markers in `menu.html`. Opening the file directly only shows the fallback.
+- The server reads the app’s customer functions `menu_public_document_v2` and `menu_public_availability`. The production and preview variable `ERA_MENU_PUBLISHABLE_KEY` must match the app’s publishable key. Update it and redeploy if the app rotates that key. Never use a server secret here.
+- `scripts/menu.mjs` builds the visible menu and Menu JSON-LD together. It shows all serving periods, hides switched-off or absent records, and labels sold-out items only with fresh availability. Ordering and final availability stay in the app.
+- The website caches a successful page for 60 seconds. The next visit after expiry refreshes it. Already-open pages need reloading. During a feed error the CDN can reuse the last success for up to an hour. If no copy is available, visitors get a direct link to app ordering and the server returns 503.
+- After a change, inspect `https://era.food/menu.html` and the `X-Era-Menu-Version` response header. A 503 or missing version warrants checking the Vercel route, the publishable key and the two public reads. Test both menu and availability changes with the Node tests above.
 
 ## Temporary notices and one-off hours
 
@@ -46,7 +57,7 @@ Every indexable page has a `.site-notice` banner just after the skip link. It st
 - Every indexable page has one `<title>` of 70 characters or fewer and one meta description of 50–175 characters; `scripts/verify-site.mjs` enforces both, plus a matching canonical and `og:url`, and fails if an indexable page is missing from `sitemap.xml` or a `noindex` page appears in it.
 - `index.html` holds the `Restaurant` and `WebSite` structured data (address, `GX11 1AA` postcode, geo coordinates, hours, social profiles). Other pages reference `https://era.food/#restaurant` by `@id` rather than repeating it.
 - FAQ JSON-LD must mirror the visible `<details>` questions word for word; the verify script checks every question text appears on the page.
-- Diet claims live in three places that must stay in step when the menu changes: the visible menu, the Menu JSON-LD `suitableForDiet` marks on `menu.html`, and the vegetarian / vegan / high-protein copy on `healthy-office-lunch.html` and `corporate.html`.
+- Publish dietary marks on the relevant items in the app. The website shows only confirmed marks and derives `suitableForDiet` from the same records. The separate lunch guides are editorial copy. Link to the live menu for current options and prices.
 - Bump the `css/site.css?v=` query string on every page whenever `site.css` changes.
 
 Visible ordering calls-to-action (every "order now" button and link, the footer order link and the homepage `OrderAction`) point to the era. app's menu, `https://app.era.food/order`; until 12 December 2026 they went to SumUp's `https://app.ordering.sumup.com/era/icc/order-type`. `js/site.js` finds them by that exact address (`orderUrl`), so change it there too if it ever moves. The protected `menuqr/`, table QR and `outqr/` routes remain separate and must not be changed as part of ordinary site updates.

@@ -1,3 +1,9 @@
+.section.menu { padding: max(6.5rem, 9vw) 1rem clamp(2rem, 4vw, 4rem); }
+.menu-title {
+  margin: 0;
+  font: 400 clamp(4rem, 8vw, 9rem)/1 Tanker, Arial, sans-serif;
+  color: var(--era-cream);
+}
 .menu-search .launch-note {
   max-width: min(56rem, 92vw);
   line-height: 1.5;
@@ -24,7 +30,7 @@
   font-size: clamp(.85rem, 1.2vw, 1rem);
   text-decoration: none;
 }
-.menu-links .menu-tab:is(:hover, :focus-visible) { background: var(--era-dust); }
+.menu-links .menu-tab:is(:hover, :focus-visible, .w--current) { background: var(--era-dust); }
 .menu-container .men-flex { gap: 1rem; margin-top: clamp(2rem, 4vw, 4rem); }
 .menu-container .menu-sub-tag {
   margin: 0;
@@ -40,7 +46,7 @@
   display: block;
   color: var(--era-cream);
 }
-.menu-card li { padding: clamp(1.25rem, 2vw, 2rem) 0; }
+.menu-card li { width: 100%; padding: clamp(1.25rem, 2vw, 2rem) 0; }
 .menu-card li + li { border-top: 1px solid #ffecd488; }
 .menu-card .link-men {
   display: grid;
@@ -63,7 +69,7 @@
 .menu-card details strong { margin-right: .5rem; }
 .menu-return { font-size: .94rem; font-weight: 600; }
 @media (max-width: 767px) {
-  .menu-search .launch-note { border-radius: 1.2rem; padding: 1rem; }
+  .menu-search .launch-note { margin-inline: 0; border-radius: 1.2rem; padding: 1rem; }
   .menu-container { max-width: 92vw; padding-bottom: 0; }
   .menu-links { gap: .4rem; }
   .menu-links .menu-tab { font-size: .76rem; padding: .68rem .85rem; }
