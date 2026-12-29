@@ -148,11 +148,17 @@
     if (minutes < hours.opens) {
       return { key: "opening-soon", message: `Online ordering opens at ${formatMinutes(hours.opens)}` };
     }
-    if (minutes < 12 * 60) {
+    if (minutes < 9 * 60) {
+      return { key: "open", message: "We’re open. Breakfast starts at 09:00" };
+    }
+    if (minutes < 11 * 60 + 30) {
       return { key: "breakfast", message: "Our breakfast menu is open now" };
     }
+    if (minutes < Math.min(hours.closes, 15 * 60)) {
+      return { key: "all-day", message: "Kitchen open until 15:00" };
+    }
     if (minutes < hours.closes) {
-      return { key: "all-day", message: "Our all-day menu is open now" };
+      return { key: "open", message: "Kitchen closed. Drinks until 15:30" };
     }
     return { key: "closed", message: "Online ordering is closed for today" };
   };
