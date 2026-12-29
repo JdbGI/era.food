@@ -108,15 +108,15 @@
   });
 
   const weekdayHours = { opens: 8 * 60 + 30, closes: 15 * 60 + 30 };
-  const weekendHours = { opens: 9 * 60 + 30, closes: 15 * 60 + 30 };
+  const saturdayHours = { opens: 9 * 60 + 30, closes: 15 * 60 + 30 };
   const openingHours = {
     Mon: weekdayHours,
     Tue: weekdayHours,
     Wed: weekdayHours,
     Thu: weekdayHours,
     Fri: weekdayHours,
-    Sat: weekendHours,
-    Sun: weekendHours,
+    Sat: saturdayHours,
+    Sun: null,
   };
 
   // Special dates use Gibraltar local time. A null entry means closed all day.
