@@ -107,25 +107,22 @@
     hourCycle: "h23",
   });
 
-  const dailyHours = { opens: 9 * 60 + 30, closes: 17 * 60 };
+  const weekdayHours = { opens: 8 * 60 + 30, closes: 15 * 60 + 30 };
+  const weekendHours = { opens: 9 * 60 + 30, closes: 15 * 60 + 30 };
   const openingHours = {
-    Mon: dailyHours,
-    Tue: dailyHours,
-    Wed: dailyHours,
-    Thu: dailyHours,
-    Fri: dailyHours,
-    Sat: dailyHours,
-    Sun: dailyHours,
+    Mon: weekdayHours,
+    Tue: weekdayHours,
+    Wed: weekdayHours,
+    Thu: weekdayHours,
+    Fri: weekdayHours,
+    Sat: weekendHours,
+    Sun: weekendHours,
   };
 
-  // One-off hours for particular days (Gibraltar dates, YYYY-MM-DD) that
-  // replace the usual hours above; null means shut all day. Old dates can
-  // be deleted once they have passed.
-  const earlyClose = { opens: 9 * 60 + 30, closes: 16 * 60 };
+  // Special dates use Gibraltar local time. A null entry means closed all day.
   const specialHours = {
-    "2026-12-02": earlyClose,
-    "2026-12-03": earlyClose,
-    "2026-12-04": earlyClose,
+    "2026-12-31": { opens: 9 * 60, closes: 15 * 60 },
+    "2027-01-01": null,
   };
 
   const formatMinutes = (total) => {
@@ -142,7 +139,7 @@
         .map(({ type, value }) => [type, value]),
     );
     const today = `${parts.year}-${parts.month}-${parts.day}`;
-    const hours = today in specialHours ? specialHours[today] : openingHours[parts.weekday] || dailyHours;
+    const hours = today in specialHours ? specialHours[today] : openingHours[parts.weekday];
     if (!hours) {
       return { key: "closed", message: "Online ordering is closed for today" };
     }
